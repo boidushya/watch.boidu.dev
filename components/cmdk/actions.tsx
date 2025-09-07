@@ -1,4 +1,12 @@
-import { useBackdropStore, useCommandMenuStore, useDividerStore, useFontStore, useThemeStore } from "@/utils/stores";
+import {
+  useBackdropStore,
+  useCommandMenuStore,
+  useDividerStore,
+  useFontStore,
+  useThemeStore,
+  useFontColorStore
+} from "@/utils/stores";
+
 import { CommandGroup, CommandItem } from "./primitives";
 
 export function Actions() {
@@ -7,6 +15,7 @@ export function Actions() {
   const { currentDivider } = useDividerStore();
   const { backdrop } = useBackdropStore();
   const { setOpen, setPage } = useCommandMenuStore();
+  const { color, setColorModalOpen, colorModalOpen } = useFontColorStore()
 
   const ACTION_ITEMS = [
     {
@@ -21,6 +30,12 @@ export function Actions() {
       action: "navigate",
       page: "typography" as const,
       selected: font,
+    },
+    {
+      id: "select-font-color",
+      label: "Select Font Color",
+      action: "toggle-color-modal",
+      selected: color,
     },
     {
       id: "select-divider",
@@ -60,6 +75,9 @@ export function Actions() {
       setPage(action.page, "main");
     } else if (action.action === "external" && action.url) {
       window.open(action.url, "_blank");
+      setOpen(false);
+    } else if (action.action === "toggle-color-modal") {
+      setColorModalOpen(!colorModalOpen);
       setOpen(false);
     }
   };
