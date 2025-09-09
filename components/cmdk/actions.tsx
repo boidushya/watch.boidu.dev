@@ -35,6 +35,7 @@ export function Actions() {
       id: "select-font-color",
       label: "Select Font Color",
       action: "toggle-color-modal",
+      page: "colors" as const,
       selected: color,
     },
     {
