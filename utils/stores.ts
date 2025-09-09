@@ -27,6 +27,12 @@ interface FontState {
   setPreviewFont: (font: Font | null) => void;
   getTwVariant: () => string;
 }
+interface FontColorState {
+  color: string;
+  colorModalOpen: boolean;
+  setColorModalOpen: (open: boolean) => void;
+  setColor: (color: string) => void;
+}
 interface CommandMenuState {
   open: boolean;
   page: Page;
@@ -112,6 +118,13 @@ export const useFontStore = create<FontState>((set, get) => ({
     return config?.twClass || FONT_CONFIGS[0].twClass;
   },
 }));
+
+export const useFontColorStore = create<FontColorState>((set) => ({
+  color: "#fffff",
+  setColor: (color) => set({ color }),
+  colorModalOpen: false,
+  setColorModalOpen: (open: boolean) => set({ colorModalOpen: open })
+}))
 
 export const useDividerStore = create<DividerState>((set, get) => ({
   currentDivider: (() => {

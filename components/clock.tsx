@@ -4,7 +4,7 @@ import { memo, useMemo } from "react";
 import { spinTimingOptions } from "@/utils/constants";
 import { cn, getOffset, pad } from "@/utils/helpers";
 import { useBreakpoint, useClock } from "@/utils/hooks";
-import { useDividerStore, useFontStore } from "@/utils/stores";
+import { useDividerStore, useFontStore, useFontColorStore } from "@/utils/stores";
 
 function Clock() {
   const { hours, minutes, seconds } = useClock();
@@ -16,6 +16,7 @@ function Clock() {
 
   const { getTwVariant } = useFontStore();
   const { getActiveDivider } = useDividerStore();
+  const { color } = useFontColorStore();
 
   const twVariant = getTwVariant();
   const currentDivider = getActiveDivider();
@@ -37,6 +38,8 @@ function Clock() {
   return (
     <NumberFlowGroup>
       <h1
+        id="clockmain"
+        style={{ color }}
         className={cn(
           "text-7xl md:text-9xl lg:text-[14rem] font-bold tracking-tight relative space-x-4 lg:space-x-12 select-none",
           twVariant
